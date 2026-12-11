@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Tee Studio — Websites for UK Golf Pros</title>
+  <meta name="description" content="Pure web design for UK PGA teaching professionals. Built to turn enquiries into booked lessons, with zero marketing fluff and no 24-month lock-in." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #0E1F17;
+      --green-mid: #162D22;
+      --green-soft: #1E3B2D;
+      --paper: #F4F0E6;
+      --paper-warm: #EBE5D8;
+      --ink: #161917;
+      --ink-muted: #525954;
+      --brass: #B89A5B;
+      --brass-light: #D4BA82;
+      --rule-dark: rgba(244, 240, 230, 0.16);
+      --rule-light: rgba(14, 31, 23, 0.14);
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--green);
+      color: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 31, 23, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule-dark);
+      color: var(--paper);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    @media (max-width: 520px) {
+      .nav-inner .btn {
+        padding: 10px 12px;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+      }
+      .brand { font-size: 18px; }
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--brass);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .nav-meta {
+      color: rgba(244, 240, 230, 0.76);
+      display: none;
+    }
+
+    @media (min-width: 820px) {
+      .nav-meta {
+        display: block;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 22px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-brass {
+      background: var(--brass);
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .btn-brass:hover {
+      background: var(--brass-light);
+    }
+
+    .btn-outline-light {
+      border-color: rgba(244, 240, 230, 0.35);
+      color: var(--paper);
+      background: transparent;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--brass);
+      color: var(--brass-light);
+    }
+
+    .btn-dark {
+      background: var(--green);
+      color: var(--paper);
+    }
+
+    .btn-dark:hover {
+      background: var(--green-soft);
+    }
+
+    /* HERO */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(184, 154, 91, 0.13), transparent 46%),
+        linear-gradient(180deg, #0E1F17 0%, #12271D 100%);
+      color: var(--paper);
+      padding: 96px 0 64px;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .hero-eyebrow {
+      color: var(--brass-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--brass);
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(46px, 7.6vw, 96px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--brass-light);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .hero-sub {
+      font-size: 17.5px;
+      line-height: 1.65;
+      color: rgba(244, 240, 230, 0.86);
+      max-width: 56ch;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: flex-start;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+    }
+
+    @media (min-width: 720px) {
+      .spec-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .spec-item span {
+      display: block;
+    }
+
+    .spec-label {
+      color: rgba(244, 240, 230, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .spec-val {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--paper);
+    }
+
+    /* SECTION HEADS */
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    @media (min-width: 820px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-tag {
+      color: var(--green-soft);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--green);
+      max-width: 18ch;
+    }
+
+    .section-note {
+      max-width: 40ch;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* NUMBERED SHOWCASE / TEE SHEET */
+    .teesheet-list {
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .teesheet-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule-light);
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .teesheet-row {
+        grid-template-columns: 96px 1.1fr 1.2fr 210px;
+        gap: 28px;
+      }
+    }
+
+    .teesheet-num {
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 1;
+      color: var(--brass);
+      font-style: italic;
+    }
+
+    .teesheet-heading {
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.12;
+      font-weight: 500;
+      color: var(--green);
+    }
+
+    .teesheet-copy {
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #3D4440;
+      line-height: 1.68;
+    }
+
+    .teesheet-meta {
+      border-left: 1px solid var(--rule-light);
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--ink-muted);
+    }
+
+    .teesheet-meta strong {
+      color: var(--green);
+      font-weight: 500;
+      display: block;
+    }
+
+    /* INTERACTIVE SCORECARD */
+    .scorecard-section {
+      background: var(--green);
+      color: var(--paper);
+      padding: 92px 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .scorecard-section .section-title {
+      color: var(--paper);
+    }
+
+    .scorecard-section .section-tag {
+      color: var(--brass-light);
+    }
+
+    .scorecard-section .section-note {
+      color: rgba(244, 240, 230, 0.72);
+    }
+
+    .holes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .holes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hole-card {
+      text-align: left;
+      width: 100%;
+      background: var(--green-mid);
+      border: 1px solid var(--rule-dark);
+      padding: 28px;
+      color: var(--paper);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: inherit;
+    }
+
+    .hole-card:hover {
+      border-color: rgba(184, 154, 91, 0.65);
+    }
+
+    .hole-card.active {
+      background: var(--green-soft);
+      border-color: var(--brass);
+    }
+
+    .hole-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .hole-badge {
+      color: var(--brass-light);
+    }
+
+    .hole-toggle {
+      padding: 4px 10px;
+      border: 1px solid var(--rule-dark);
+      color: rgba(244, 240, 230, 0.68);
+    }
+
+    .hole-card.active .hole-toggle {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .hole-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 500;
+    }
+
+    .hole-symptom {
+      font-size: 14.5px;
+      color: rgba(244, 240, 230, 0.72);
+      line-height: 1.6;
+    }
+
+    .hole-fix {
+      display: none;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-dark);
+      font-size: 14px;
+      color: var(--paper);
+      line-height: 1.6;
+    }
+
+    .hole-card.active .hole-fix {
+      display: block;
+    }
+
+    .hole-fix .fix-label {
+      color: var(--brass-light);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .scorecard-bar {
+      margin-top: 28px;
+      padding: 24px 28px;
+      border: 1px solid var(--rule-dark);
+      background: rgba(14, 31, 23, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 780px) {
+      .scorecard-bar {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .scorecard-readout {
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--paper);
+    }
+
+    .scorecard-readout span {
+      color: var(--brass-light);
+      font-style: italic;
+    }
+
+    /* FOUNDING OFFER */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .pricing-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .price-card {
+      padding: 40px 36px;
+      border: 1px solid var(--rule-light);
+      background: var(--paper-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .price-card.featured {
+      background: var(--green);
+      color: var(--paper);
+      border-color: var(--green);
+    }
+
+    .price-eyebrow {
+      color: var(--brass);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .price-card.featured .price-eyebrow {
+      color: var(--brass-light);
+    }
+
+    .price-name {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1.1;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .price-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      border-top: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .price-card.featured .price-figure {
+      border-color: var(--rule-dark);
+    }
+
+    .price-main {
+      font-family: var(--serif);
+      font-size: 56px;
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    .price-sub {
+      color: var(--ink-muted);
+    }
+
+    .price-card.featured .price-sub {
+      color: rgba(244, 240, 230, 0.72);
+    }
+
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .price-list li {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .price-list li::before {
+      content: "—";
+      color: var(--brass);
+      font-family: var(--mono);
+    }
+
+    /* FINAL CTA */
+    .cta-section {
+      padding: 96px 0;
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(38px, 5.5vw, 64px);
+      line-height: 1.04;
+      font-weight: 400;
+      color: var(--green);
+    }
+
+    .cta-copy {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--green);
+      color: rgba(244, 240, 230, 0.76);
+      padding: 32px 0;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        First Tee Studio
+      </a>
+      <div class="mono nav-meta">UK PGA PROS · PURE WEB DESIGN · NO LOCK-IN</div>
+      <a href="#book" class="btn btn-brass">Book a 10-Min Call</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="mono hero-eyebrow">Boutique Web Design for UK Teaching Pros</div>
+        <h1>Websites for <em>UK golf pros.</em></h1>
+        <div class="hero-grid">
+          <p class="hero-sub">
+            Pure web design that turns PGA Play clicks and pro-shop enquiries into booked lessons. Clean on mobile, built in a week, and free from marketing fluff or 24-month agency lock-in.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-brass">Book a 10-Min Call</a>
+            <a href="#scorecard" class="btn btn-outline-light">Check Your Site</a>
+          </div>
+        </div>
+        <div class="spec-strip">
+          <div class="spec-item">
+            <span class="mono spec-label">Built For</span>
+            <span class="spec-val">Independent UK Pros</span>
+          </div>
+          <div class="spec-item">
+            <span class="mono spec-label">Turnaround</span>
+            <span class="spec-val">7 Days to Live</span>
+          </div>
+          <div class="spec-item">
+            <span class="mono spec-label">Founding Offer</span>
+            <span class="spec-val">£249 + £49/mo</span>
+          </div>
+          <div class="spec-item">
+            <span class="mono spec-label">Contract</span>
+            <span class="spec-val">Rolling 30-Day</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="mono section-tag">01 — 03 · The Tee Sheet</div>
+            <h2 class="section-title">No marketing agency theatre. Just a site that books lessons.</h2>
+          </div>
+          <p class="section-note">
+            You already know how to coach. Your website has one job: look the part and make booking a lesson effortless on a phone.
+          </p>
+        </div>
+
+        <div class="teesheet-list">
+          <article class="teesheet-row">
+            <div class="teesheet-num">01</div>
+            <h3 class="teesheet-heading">Most pro sites leak bookings before the first call.</h3>
+            <p class="teesheet-copy">
+              A golfer clicks through from PGA Play or Googles your name in the car park. If they hit a cluttered club template, tiny text on mobile, or a broken enquiry form, they back out and book somewhere else.
+            </p>
+            <div class="mono teesheet-meta">
+              <span><strong>Focus</strong>Mobile First</span>
+              <span><strong>Goal</strong>1-Tap Booking</span>
+            </div>
+          </article>
+
+          <article class="teesheet-row">
+            <div class="teesheet-num">02</div>
+            <h3 class="teesheet-heading">Designed around your coaching, not a recycled template.</h3>
+            <p class="teesheet-copy">
+              We present your lesson packages, studio tech, junior academies, and club credentials cleanly, wired straight into whatever booking tool you already use — ProAgenda, Foremost, Calendly, or WhatsApp.
+            </p>
+            <div class="mono teesheet-meta">
+              <span><strong>Scope</strong>Design + Build</span>
+              <span><strong>Delivery</strong>7 Days</span>
+            </div>
+          </article>
+
+          <article class="teesheet-row">
+            <div class="teesheet-num">03</div>
+            <h3 class="teesheet-heading">Updates handled by text. Zero 24-month contracts.</h3>
+            <p class="teesheet-copy">
+              Changing winter rates, adding a junior camp, or swapping a pro-shop photo shouldn't mean logging into a clunky dashboard. Message us and it's updated within 48 hours. Stay because it's worth it, never because of a tie-in.
+            </p>
+            <div class="mono teesheet-meta">
+              <span><strong>Updates</strong>Within 48 Hours</span>
+              <span><strong>Term</strong>Cancel Any Time</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scorecard-section" id="scorecard">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="mono section-tag">Interactive · Pro Site Scorecard</div>
+            <h2 class="section-title">Tap any leak your current site has.</h2>
+          </div>
+          <p class="section-note">
+            Four quick checks we run on every UK teaching pro site. Tap a card to see what we replace it with.
+          </p>
+        </div>
+
+        <div class="holes-grid">
+          <button type="button" class="hole-card active" data-hole="1">
+            <div class="hole-top">
+              <span class="mono hole-badge">Hole 01 · Mobile Flow</span>
+              <span class="mono hole-toggle">Selected</span>
+            </div>
+            <div class="hole-title">Hard to book a lesson on a phone</div>
+            <p class="hole-symptom">Students have to pinch-zoom, hunt for a phone number, or fill out a five-field form just to ask for availability.</p>
+            <div class="hole-fix">
+              <span class="mono fix-label">First Tee Fix</span>
+              Sticky "Book a Lesson" button on every screen, linked directly to your live booking calendar or WhatsApp.
+            </div>
+          </button>
+
+          <button type="button" class="hole-card" data-hole="2">
+            <div class="hole-top">
+              <span class="mono hole-badge">Hole 02 · First Impression</span>
+              <span class="mono hole-toggle">Inspect</span>
+            </div>
+            <div class="hole-title">Looks identical to every other club template</div>
+            <p class="hole-symptom">Dated banners, "coming soon" tabs from years ago, or a generic retail layout that undersells a qualified PGA pro.</p>
+            <div class="hole-fix">
+              <span class="mono fix-label">First Tee Fix</span>
+              Bespoke clubhouse aesthetic with sharp typography, clear lesson tiers, and your credentials front and centre.
+            </div>
+          </button>
+
+          <button type="button" class="hole-card" data-hole="3">
+            <div class="hole-top">
+              <span class="mono hole-badge">Hole 03 · Maintenance</span>
+              <span class="mono hole-toggle">Inspect</span>
+            </div>
+            <div class="hole-title">Out-of-date prices and old seasonal offers</div>
+            <p class="hole-symptom">Last year's summer package is still up because editing the site takes an evening you don't have.</p>
+            <div class="hole-fix">
+              <span class="mono fix-label">First Tee Fix</span>
+              Send us a quick message on WhatsApp or email — we update prices, photos, and seasonal clinics within 48 hours.
+            </div>
+          </button>
+
+          <button type="button" class="hole-card" data-hole="4">
+            <div class="hole-top">
+              <span class="mono hole-badge">Hole 04 · Contract Terms</span>
+              <span class="mono hole-toggle">Inspect</span>
+            </div>
+            <div class="hole-title">Tied into a 24-month agency contract</div>
+            <p class="hole-symptom">Paying £70+ a month for a locked-down template you don't own, with slow support when you need a simple change.</p>
+            <div class="hole-fix">
+              <span class="mono fix-label">First Tee Fix</span>
+              Simple upfront build and a rolling 30-day care plan. Transparent pricing from day one, no long-term lock-in.
+            </div>
+          </button>
+        </div>
+
+        <div class="scorecard-bar">
+          <div class="scorecard-readout" id="readout">
+            <span>1 leak marked</span> — easy fix in a 7-day rebuild.
+          </div>
+          <a href="#book" class="btn btn-brass">Book a 10-Min Call</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="mono section-tag">Transparent Pricing</div>
+            <h2 class="section-title">Three founding spots. Then standard rates.</h2>
+          </div>
+          <p class="section-note">
+            50% upfront to start your build, 50% when you approve the live site. No hidden extras.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card featured">
+            <div>
+              <span class="mono price-eyebrow">Founding Roster · 3 Spots Available</span>
+              <h3 class="price-name">Founding Pro Build</h3>
+              <div class="price-figure">
+                <span class="price-main">£249</span>
+                <span class="mono price-sub">+ £49 / month care plan</span>
+              </div>
+            </div>
+            <ul class="price-list">
+              <li>Custom mobile-first website designed from scratch</li>
+              <li>Direct integration with your lesson booking system or WhatsApp</li>
+              <li>Hosting, SSL, speed optimisation, and ongoing edits included</li>
+              <li>50% upfront, 50% on launch — rolling 30-day care plan, no lock-in</li>
+            </ul>
+            <div>
+              <a href="#book" class="btn btn-brass">Book a 10-Min Call</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="mono price-eyebrow">After Founding 3 Fill</span>
+              <h3 class="price-name">Standard Studio Rate</h3>
+              <div class="price-figure">
+                <span class="price-main">£449</span>
+                <span class="mono price-sub">+ £69 / month care plan</span>
+              </div>
+            </div>
+            <ul class="price-list">
+              <li>Same custom design, build, and 7-day turnaround</li>
+              <li>Full booking flow setup and mobile optimisation</li>
+              <li>48-hour text-for-updates care plan included</li>
+              <li>Rolling 30-day terms — cancel any time</li>
+            </ul>
+            <div class="mono" style="color: var(--ink-muted);">
+              Applies once the first 3 UK pro spots are taken.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="book">
+      <div class="container cta-inner">
+        <div class="mono section-tag">Next Step</div>
+        <h2 class="cta-title">Ten minutes on the phone. Zero hard sell.</h2>
+        <p class="cta-copy">
+          Tell us how students book with you today and what you want your site to do. If we're a fit, we'll lock in one of the three founding spots and have your new site live in a week.
+        </p>
+        <div class="cta-actions">
+          <a href="mailto:hello@firstteestudio.com?subject=First%20Tee%20Studio%20%E2%80%94%20Founding%20Spot%20Enquiry" class="btn btn-dark">Email to Book a 10-Min Call</a>
+          <a href="#scorecard" class="btn" style="border-color: var(--rule-light); color: var(--green);">Review the Scorecard</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner mono">
+      <span>First Tee Studio · firstteestudio.com</span>
+      <span>UK Golf Pro Web Design · Pure Design, Zero Fluff</span>
+    </div>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.hole-card');
+    const readout = document.getElementById('readout');
+
+    function updateReadout() {
+      const count = document.querySelectorAll('.hole-card.active').length;
+      if (count === 0) {
+        readout.innerHTML = '<span>0 leaks marked</span> — tap any card above to inspect how we build.';
+      } else if (count === 1) {
+        readout.innerHTML = '<span>1 leak marked</span> — easy fix in a 7-day rebuild.';
+      } else {
+        readout.innerHTML = `<span>${count} leaks marked</span> — a clean rebuild pays for itself in a handful of lessons.`;
+      }
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('active');
+        const toggle = card.querySelector('.hole-toggle');
+        toggle.textContent = card.classList.contains('active') ? 'Selected' : 'Inspect';
+        updateReadout();
+      });
+    });
+  </script>
+</body>
+</html>

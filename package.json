@@ -1,0 +1,10 @@
+{
+  "name": "first-tee-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "First Tee Studio — websites for UK golf professionals.",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node --check server.js"
+  }
+}
